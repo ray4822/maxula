@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="styles.css">
+    <title>Agence Immobilière Al Hayet</title>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="logo">
+            <div id="iddedelogo">
+                <img src="https://res.cloudinary.com/dey3ng8vs/image/upload/v1773872378/ovdgpue1s8rc6xbfp9n3.png" alt="ZooShop Logo">
+            </div>   
+        </div>
+        <div id="yes">
+            <button><a href="tel:+21620907168" style="color: white; text-decoration: none; font-weight: bold;"> APPELER </a></button>
+        </div>
+    </nav>
+
+    <div class="slider-container">
+        <div class="slider">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" alt="Villa">
+                <div class="slide-text">Trouvez la maison de vos rêves</div>
+            </div>
+            <div class="slide">
+                <img src="https://res.cloudinary.com/dey3ng8vs/image/upload/v1773936858/v7hemfehosu47q4qbcyj.jpg" alt="Appartement">
+                <div class="slide-text">Des appartements de luxe à tunisia</div>
+            </div>
+            <div class="slide">
+                <img src="https://res.cloudinary.com/dey3ng8vs/image/upload/v1773936777/vt4lbxwawkiidz2m5taw.jpg" alt="Intérieur">
+                <div class="slide-text">Meilleur service immobilier</div>
+            </div>
+        </div>
+        <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="next" onclick="changeSlide(1)">&#10095;</button>
+    </div>
+
+    <div class="search-filters">
+        <select id="categoryFilter" onchange="filterProducts()">
+            <option value="all">Tout (Vente/Location)</option>
+            <option value="Location">Location (كراء)</option>
+            <option value="Vente">Vente (بيع)</option>
+        </select>
+        <input type="text" id="addressSearch" placeholder="Recherche par adresse (Rades, Tunis...)" oninput="filterProducts()">
+        <div class="price-range">
+            <input type="number" id="minPrice" placeholder="Min DT" oninput="filterProducts()">
+            <input type="number" id="maxPrice" placeholder="Max DT" oninput="filterProducts()">
+        </div>
+    </div>
+
+    <main id="product-list" class="products-grid"></main>
+
+    <div id="order-modal" class="modal">
+        <div class="modal-content detail-view">
+            </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase-setup.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
